@@ -20,401 +20,452 @@ final class GeneratePaletteService
 
 	private function __construct() {}
 
+	private const THEMES = ["light", "dark"];
+	private const CONTRASTS = ["default", "high"];
+	private const OPACITIES = [0.08, 0.1, 0.16, 0.38];
+	private const TONES = [0, 4, 6, 10, 12, 17, 20, 22, 24, 30, 40, 50, 60, 70, 80, 87, 90, 92, 94, 95, 96, 98, 99, 100];
+
+	private const BASE_COLORS = [
+		"primary",
+		"secondary",
+		"tertiary",
+		"error",
+
+		"red",
+		"orange",
+		"yellow",
+		"green",
+		"cyan",
+		"blue",
+		"indigo",
+		"violet",
+
+		"grey",
+		"brown",
+		"pink",
+		"magenta",
+		"fuchsia",
+		"purple",
+		"lightblue",
+	];
+
 	private const ROLES_PROPERTIES = [
-			"standard" => [
-				"role" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
+		"standard" => [
+			"role" => [
+				"palette" => [
+					"light" => [
+						"default-contrast" => 40,
+						"high-contrast" => 20,
 					],
-					"background-of" => [],
-				],
-				"on-role" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
+					"dark" => [
+						"default-contrast" => 80,
+						"high-contrast" => 95,
 					],
-					"background-of" => [],
 				],
-				"role-container" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"on-role-container" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"role-fixed" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"on-role-fixed" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"role-fixed-dim" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"on-role-fixed-variant" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
+				"background-of" => ["on-role"],
 			],
-			"special" => [
-				"inverse-primary" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
+			"on-role" => [
+				"palette" => [
+					"light" => [
+						"default-contrast" => 100,
+						"high-contrast" => 100,
 					],
-					"background-of" => [],
-				],
-				"surface" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
+					"dark" => [
+						"default-contrast" => 20,
+						"high-contrast" => 0,
 					],
-					"background-of" => [],
 				],
-				"on-surface" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-variant" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"on-surface-variant" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-container-highest" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-container-high" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-container" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-container-low" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-container-lowest" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"inverse-surface" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"inverse-on-surface" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-tint" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-tint-color" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"outline" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"outline-variant" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"background" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"on-background" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-bright" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"surface-dim" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"scrim" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
-				"shadow" => [
-					"palette" => [
-						"light" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-						"dark" => [
-							"default-contrast" => ,
-							"high-contrast" => ,
-						],
-					],
-					"background-of" => [],
-				],
+				"background-of" => [],
 			],
+			"role-container" => [
+				"palette" => [
+					"light" => [
+						"default-contrast" => 90,
+						"high-contrast" => 30,
+					],
+					"dark" => [
+						"default-contrast" => 30,
+						"high-contrast" => 80,
+					],
+				],
+				"background-of" => ["on-role-container"],
+			],
+			"on-role-container" => [
+				"palette" => [
+					"light" => [
+						"default-contrast" => 30,
+						"high-contrast" => 100,
+					],
+					"dark" => [
+						"default-contrast" => 90,
+						"high-contrast" => 0,
+					],
+				],
+				"background-of" => [],
+			],
+			"role-fixed" => [
+				"palette" => [
+					"light" => [
+						"default-contrast" => 90,
+						"high-contrast" => 30,
+					],
+					"dark" => [
+						"default-contrast" => 90,
+						"high-contrast" => 90,
+					],
+				],
+				"background-of" => ["on-role-fixed", "on-role-fixed-variant"],
+			],
+			"on-role-fixed" => [
+				"palette" => [
+					"light" => [
+						"default-contrast" => 10,
+						"high-contrast" => 100,
+					],
+					"dark" => [
+						"default-contrast" => 10,
+						"high-contrast" => 0,
+					],
+				],
+				"background-of" => [],
+			],
+			"role-fixed-dim" => [
+				"palette" => [
+					"light" => [
+						"default-contrast" => 80,
+						"high-contrast" => 20,
+					],
+					"dark" => [
+						"default-contrast" => 80,
+						"high-contrast" => 80,
+					],
+				],
+				"background-of" => ["on-role-fixed", "on-role-fixed-variant"],
+			],
+			"on-role-fixed-variant" => [
+				"palette" => [
+					"light" => [
+						"default-contrast" => 30,
+						"high-contrast" => 100,
+					],
+					"dark" => [
+						"default-contrast" => 30,
+						"high-contrast" => 0,
+					],
+				],
+				"background-of" => [],
+			],
+		],
+		"special" => [
+			"inverse-primary" => [
+				"base-color" => "primary",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 80,
+						"high-contrast" => 80,
+					],
+					"dark" => [
+						"default-contrast" => 40,
+						"high-contrast" => 20,
+					],
+				],
+				"background-of" => [],
+			],
+			"surface" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 98,
+						"high-contrast" => 98,
+					],
+					"dark" => [
+						"default-contrast" => 6,
+						"high-contrast" => 6,
+					],
+				],
+				"background-of" => ["on-surface", "surface-tint", "role"],
+			],
+			"on-surface" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 10,
+						"high-contrast" => 0,
+					],
+					"dark" => [
+						"default-contrast" => 90,
+						"high-contrast" => 100,
+					],
+				],
+				"background-of" => [],
+			],
+			"surface-variant" => [
+				"base-color" => "variant",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 90,
+						"high-contrast" => 90,
+					],
+					"dark" => [
+						"default-contrast" => 30,
+						"high-contrast" => 30,
+					],
+				],
+				"background-of" => ["on-surface-variant", "surface-tint", "role"],
+			],
+			"on-surface-variant" => [
+				"base-color" => "variant",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 30,
+						"high-contrast" => 0,
+					],
+					"dark" => [
+						"default-contrast" => 80,
+						"high-contrast" => 100,
+					],
+				],
+				"background-of" => [],
+			],
+			"surface-container-highest" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 90,
+						"high-contrast" => 90,
+					],
+					"dark" => [
+						"default-contrast" => 22,
+						"high-contrast" => 22,
+					],
+				],
+				"background-of" => ["on-surface", "surface-tint", "role"],
+			],
+			"surface-container-high" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 92,
+						"high-contrast" => 92,
+					],
+					"dark" => [
+						"default-contrast" => 17,
+						"high-contrast" => 17,
+					],
+				],
+				"background-of" => ["on-surface", "surface-tint", "role"],
+			],
+			"surface-container" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 94,
+						"high-contrast" => 94,
+					],
+					"dark" => [
+						"default-contrast" => 12,
+						"high-contrast" => 12,
+					],
+				],
+				"background-of" => ["on-surface", "surface-tint", "role"],
+			],
+			"surface-container-low" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 96,
+						"high-contrast" => 96,
+					],
+					"dark" => [
+						"default-contrast" => 10,
+						"high-contrast" => 100,
+					],
+				],
+				"background-of" => ["on-surface", "surface-tint", "role"],
+			],
+			"surface-container-lowest" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 100,
+						"high-contrast" => 100,
+					],
+					"dark" => [
+						"default-contrast" => 4,
+						"high-contrast" => 4,
+					],
+				],
+				"background-of" => ["on-surface", "surface-tint", "role"],
+			],
+			"inverse-surface" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 20,
+						"high-contrast" => 20,
+					],
+					"dark" => [
+						"default-contrast" => 90,
+						"high-contrast" => 90,
+					],
+				],
+				"background-of" => ["inverse-on-surface", "inverse-primary"],
+			],
+			"inverse-on-surface" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 95,
+						"high-contrast" => 100,
+					],
+					"dark" => [
+						"default-contrast" => 20,
+						"high-contrast" => 0,
+					],
+				],
+				"background-of" => [],
+			],
+			"surface-tint" => [
+				"base-color" => "primary",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 40,
+						"high-contrast" => 20,
+					],
+					"dark" => [
+						"default-contrast" => 80,
+						"high-contrast" => 95,
+					],
+				],
+				"background-of" => [],
+			],
+			"surface-tint-color" => [
+				"base-color" => "primary",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 40,
+						"high-contrast" => 20,
+					],
+					"dark" => [
+						"default-contrast" => 80,
+						"high-contrast" => 95,
+					],
+				],
+				"background-of" => [],
+			],
+			"outline" => [
+				"base-color" => "variant",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 50,
+						"high-contrast" => 20,
+					],
+					"dark" => [
+						"default-contrast" => 60,
+						"high-contrast" => 95,
+					],
+				],
+				"background-of" => [],
+			],
+			"outline-variant" => [
+				"base-color" => "variant",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 80,
+						"high-contrast" => 30,
+					],
+					"dark" => [
+						"default-contrast" => 30,
+						"high-contrast" => 80,
+					],
+				],
+				"background-of" => [],
+			],
+			"background" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 98,
+						"high-contrast" => 98,
+					],
+					"dark" => [
+						"default-contrast" => 6,
+						"high-contrast" => 6,
+					],
+				],
+				"background-of" => ["on-background", "role"],
+			],
+			"on-background" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 10,
+						"high-contrast" => 0,
+					],
+					"dark" => [
+						"default-contrast" => 90,
+						"high-contrast" => 100,
+					],
+				],
+				"background-of" => [],
+			],
+			"surface-bright" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 98,
+						"high-contrast" => 98,
+					],
+					"dark" => [
+						"default-contrast" => 24,
+						"high-contrast" => 24,
+					],
+				],
+				"background-of" => ["on-surface", "surface-tint", "role"],
+			],
+			"surface-dim" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 87,
+						"high-contrast" => 87,
+					],
+					"dark" => [
+						"default-contrast" => 6,
+						"high-contrast" => 6,
+					],
+				],
+				"background-of" => ["on-surface", "surface-tint", "role"],
+			],
+			"scrim" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 0,
+						"high-contrast" => 0,
+					],
+					"dark" => [
+						"default-contrast" => 0,
+						"high-contrast" => 0,
+					],
+				],
+				"background-of" => [],
+			],
+			"shadow" => [
+				"base-color" => "neutral",
+				"palette" => [
+					"light" => [
+						"default-contrast" => 0,
+						"high-contrast" => 0,
+					],
+					"dark" => [
+						"default-contrast" => 0,
+						"high-contrast" => 0,
+					],
+				],
+				"background-of" => [],
+			],
+		],
 	];
 
 	final public static function checkDependencies(bool &$verbose): void
@@ -473,7 +524,7 @@ final class GeneratePaletteService
 				"hue" => $core_palette["n1"]["hue"],
 				"chroma" => $core_palette["n1"]["chroma"],
 			],
-			"neutral_variant" => [
+			"variant" => [
 				"hue" => $core_palette["n2"]["hue"],
 				"chroma" => $core_palette["n2"]["chroma"],
 			],
@@ -548,36 +599,182 @@ final class GeneratePaletteService
 
 	private static function indexTonalPalette(array $tonal_palette): array
 	{
-		$tones = [0, 4, 6, 10, 12, 17, 20, 22, 24, 30, 40, 50, 60, 70, 80, 87, 90, 92, 94, 95, 96, 98, 99, 100];
-
 		$palette = [];
 		foreach($tonal_palette["srgb"] as $i => $tone) {
-			$palette[$tones[$i]] = [
-				"srgb" => $tone,
-				"display_p3" => [
-					"r" => $tonal_palette["display_p3"][$i]["coords"][0],
-					"g" => $tonal_palette["display_p3"][$i]["coords"][1],
-					"b" => $tonal_palette["display_p3"][$i]["coords"][2],
-				],
-				"rec_2020" => [
-					"r" => $tonal_palette["rec_2020"][$i]["coords"][0],
-					"g" => $tonal_palette["rec_2020"][$i]["coords"][1],
-					"b" => $tonal_palette["rec_2020"][$i]["coords"][2],
-				],
-				"hct" => [
-					"h" => $tonal_palette["hct"][$i]["coords"][0],
-					"c" => $tonal_palette["hct"][$i]["coords"][1],
-					"t" => $tonal_palette["hct"][$i]["coords"][2],
-				],
-			];
+			$palette[self::TONES[$i]] = static::indexColor(
+				srgb: $tone,
+				display_p3: $tonal_palette["display-p3"][$i]["coords"],
+				rec2020: $tonal_palette["rec2020"][$i]["coords"],
+				hct: $tonal_palette["hct"][$i]["coords"],
+			);
 		}
 
 		return $palette;
 	}
 
-	final public static function writePalette(array &$arguments, array &$tonal_palettes): void
+	final public static function bakeColorStates(array &$tonal_palettes, bool &$verbose): array
+	{
+		$color_states = [];
+		foreach(self::BASE_COLORS as $base_color) {
+			foreach(self::ROLES_PROPERTIES["standard"] as $role_name => $role) {
+				static::bakeForegrounds(
+					role_name: $role_name,
+					role: $role,
+					base_color: $base_color,
+					tonal_palettes: $tonal_palettes,
+					color_states: $color_states,
+					verbose: $verbose,
+				);
+			}
+		}
+
+		foreach(self::ROLES_PROPERTIES["special"] as $role_name => $role) {
+			static::bakeForegrounds(
+				role_name: $role_name,
+				role: $role,
+				base_color: $role["base-color"],
+				tonal_palettes: $tonal_palettes,
+				color_states: $color_states,
+				verbose: $verbose,
+			);
+		}
+
+		return $color_states;
+	}
+
+	private static function bakeForegrounds(
+		string &$role_name,
+		array &$role,
+		string &$base_color,
+		array &$tonal_palettes,
+		array &$color_states,
+		bool &$verbose,
+	): void
+	{
+		foreach($role["background-of"] as $foreground_role) {
+			if(!str_contains($role_name, "role") && str_contains($foreground_role, "role")) {
+				foreach(self::BASE_COLORS as $foreground_base_color) {
+					static::bakeColorPalette(
+						background_name: $role_name,
+						background_base_color: $base_color,
+						background_role: $role,
+						foreground_name: $foreground_role,
+						foreground_base_color: $foreground_base_color,
+						foreground_role: self::ROLES_PROPERTIES["standard"][$foreground_role],
+						tonal_palettes: $tonal_palettes,
+						color_states: $color_states,
+						verbose: $verbose,
+					);
+				}
+			} else {
+				static::bakeColorPalette(
+					background_name: $role_name,
+					background_base_color: $base_color,
+					background_role: $role,
+					foreground_name: $foreground_role,
+					foreground_base_color: $base_color,
+					foreground_role: self::ROLES_PROPERTIES[str_contains($role_name, "role") ? "standard" : "special"][$foreground_role],
+					tonal_palettes: $tonal_palettes,
+					color_states: $color_states,
+					verbose: $verbose,
+				);
+			}
+		}
+	}
+
+	private static function bakeColorPalette(
+		string &$background_name,
+		string &$background_base_color,
+		array &$background_role,
+		string &$foreground_name,
+		string &$foreground_base_color,
+		array $foreground_role,
+		array &$tonal_palettes,
+		array &$color_states,
+		bool &$verbose,
+	): void
+	{
+		$_background_name = str_replace("role", $background_base_color, $background_name);
+		$_foreground_name = str_replace("role", $foreground_base_color, $foreground_name);
+		foreach(self::THEMES as $theme) {
+			foreach(self::CONTRASTS as $contrast) {
+				$background =
+					$tonal_palettes[$background_base_color][$background_role["palette"][$theme]["$contrast-contrast"]]["hct"];
+				$foreground =
+					$tonal_palettes[$foreground_base_color][$foreground_role["palette"][$theme]["$contrast-contrast"]]["hct"];
+
+				static::bakeColor(
+					background_name: $_background_name,
+					background: $background,
+					foreground_name: $_foreground_name,
+					foreground: $foreground,
+					theme: $theme,
+					contrast: $contrast,
+					color_states: $color_states,
+					verbose: $verbose,
+				);
+			}
+		}
+	}
+
+	private static function bakeColor(
+		string &$background_name,
+		array &$background,
+		string &$foreground_name,
+		array &$foreground,
+		string &$theme,
+		string &$contrast,
+		array &$color_states,
+		bool &$verbose,
+	): void
+	{
+		$output = json_decode(static::runCommand(
+			description: " | $background_name/$foreground_name/$theme/$contrast",
+			command: "phx-color-states {$background["h"]} {$background["c"]} {$background["t"]} {$foreground["h"]} {$foreground["c"]} {$foreground["t"]}",
+			get_output: true,
+			verbose: $verbose,
+		), true);
+
+		foreach(self::OPACITIES as $i => $opacity) {
+			$color_states[$background_name][$foreground_name][$theme][$contrast][$opacity] = static::indexColor(
+				srgb: $output["srgb"][$i],
+				display_p3: $output["display-p3"][$i]["coords"],
+				rec2020: $output["rec2020"][$i]["coords"],
+				hct: $output["hct"][$i]["coords"],
+			);
+		}
+	}
+
+	private static function indexColor(
+		string &$srgb,
+		array &$display_p3,
+		array &$rec2020,
+		array &$hct,
+	): array
+	{
+		return [
+			"srgb" => $srgb,
+			"display-p3" => [
+				"r" => $display_p3[0],
+				"g" => $display_p3[1],
+				"b" => $display_p3[2],
+			],
+			"rec2020" => [
+				"r" => $rec2020[0],
+				"g" => $rec2020[1],
+				"b" => $rec2020[2],
+			],
+			"hct" => [
+				"h" => $hct[0],
+				"c" => $hct[1],
+				"t" => $hct[2],
+			],
+		];
+	}
+
+	final public static function writePalette(array &$arguments, array $palette): void
 	{
 		static::deleteFile(file_name: $arguments["output"]);
-		file_put_contents($arguments["output"], json_encode($tonal_palettes, JSON_PRETTY_PRINT));
+		file_put_contents($arguments["output"], json_encode($palette, JSON_PRETTY_PRINT));
 	}
 }

@@ -58,7 +58,8 @@ trait GeneratePalette
 
 		$core_palette = GeneratePaletteService::generateCorePalette(arguments: $arguments);
 		$tonal_palettes = GeneratePaletteService::generateTonalPalettes(core_palette: $core_palette, verbose: $arguments["verbose"]);
-		GeneratePaletteService::writePalette(arguments: $arguments, tonal_palettes: $tonal_palettes);
+		$states_palette = GeneratePaletteService::bakeColorStates(tonal_palettes: $tonal_palettes, verbose: $arguments["verbose"]);
+		GeneratePaletteService::writePalette(arguments: $arguments, palette: array_merge($tonal_palettes, $states_palette));
 
 		static::writeCliConfigs(arguments: $arguments, configs: self::GENERATE_PALETTE_CLI_CONFIGS);
 
