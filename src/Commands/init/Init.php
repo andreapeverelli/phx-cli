@@ -12,10 +12,14 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Help;
 
 trait Init
 {
+	use Help;
+
 	use RegisterProject;
 	use GenerateConfig;
 	use Setup;

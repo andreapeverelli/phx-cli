@@ -19,6 +19,7 @@ and this project adheres to Semantic Versioning.
  - all tools interactive mode
  - complete rewrite
  - generate:iconset temp assets uniqid filename
+ - generate:palette bakes color states
 
 ### Removed
  - example assets

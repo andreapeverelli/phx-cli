@@ -12,7 +12,10 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
+use AndreaPeverelli\PhxCli\Help;
 
 trait GenerateTypescale
 {
@@ -73,7 +76,7 @@ trait GenerateTypescale
 				verbose: $arguments["verbose"],
 			);
 
-		echo BOLD . "Generating typescales:\n" . RESET;
+		echo self::BOLD . "Generating typescales:\n" . self::RESET;
 
 		$typescale = GenerateTypescaleService::generateHeadingTypescale(font_metrics: $font_metrics);
 

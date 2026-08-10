@@ -12,7 +12,9 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
 
 final class GenerateTypescaleService
 {
@@ -266,7 +268,7 @@ final class GenerateTypescaleService
 
 	private static function generateTypescale(array &$font_metrics, string &$role, string &$sub_role): array
 	{
-		echo BOLD . " | $role-$sub_role:" . RESET;
+		echo self::BOLD . " | $role-$sub_role:" . self::RESET;
 
 		$regular_weight =self::REFERENCE[$role][$sub_role]["font_weight"]["regular"];
 		$emphasized_weight =self::REFERENCE[$role][$sub_role]["font_weight"]["emphasized"];
@@ -289,7 +291,7 @@ final class GenerateTypescaleService
 		$line_height = self::REFERENCE[$role][$sub_role]["line_height"] * $natural_line_ratio / $font_metrics["natural_line_ratio"];
 		$letter_spacing = self::REFERENCE[$role][$sub_role]["letter_spacing"] * $avg_advance_ratio / $font_metrics["advance_ratio"];
 
-		echo BOLD . GREEN . "SUCCESS\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 
 		return [
 			"font_size" => self::REFERENCE[$role][$sub_role]["font_size"],

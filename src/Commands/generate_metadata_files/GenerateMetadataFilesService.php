@@ -12,7 +12,9 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
 
 final class GenerateMetadataFilesService
 {
@@ -50,7 +52,7 @@ final class GenerateMetadataFilesService
 
 	final public static function generateManifest(array &$arguments, array &$phx_config, array &$palette): void
 	{
-		echo BOLD . " | manifest.webmanifest: " . RESET;
+		echo self::BOLD . " | manifest.webmanifest: " . self::RESET;
 
 		$icons_uri = $arguments["icons-uri"];
 
@@ -160,12 +162,12 @@ final class GenerateMetadataFilesService
 		static::deleteFile(file_name: $file_name);
 		file_put_contents($file_name, json_encode($manifest, JSON_PRETTY_PRINT));
 
-		echo BOLD . GREEN . "SUCCESS\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 	}
 
 	final public static function generateBrowserconfig(array &$arguments, array &$phx_config, array &$palette): void
 	{
-		echo BOLD . " | browserconfig.xml: " . RESET;
+		echo self::BOLD . " | browserconfig.xml: " . self::RESET;
 
 		$icons_uri = $arguments["icons-uri"];
 
@@ -191,12 +193,12 @@ final class GenerateMetadataFilesService
 		static::deleteFile(file_name: $file_name);
 		file_put_contents($file_name, $browser_config);
 
-		echo BOLD . GREEN . "SUCCESS\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 	}
 
 	final public static function generateRobots(array &$arguments, array &$phx_config): void
 	{
-		echo BOLD . " | robots.txt: " . RESET;
+		echo self::BOLD . " | robots.txt: " . self::RESET;
 
 		$robots = <<<TXT
 		User-agent: *
@@ -213,12 +215,12 @@ final class GenerateMetadataFilesService
 		static::deleteFile(file_name: $file_name);
 		file_put_contents($file_name, $robots);
 
-		echo BOLD . GREEN . "SUCCESS\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 	}
 
 	final public static function generateSecurity(array &$arguments, array &$phx_config): void
 	{
-		echo BOLD . " | security.txt and .well-known/security.txt: " . RESET;
+		echo self::BOLD . " | security.txt and .well-known/security.txt: " . self::RESET;
 
 		$output = $arguments["output"];
 
@@ -248,12 +250,12 @@ final class GenerateMetadataFilesService
 		static::deleteFile(file_name: $well_known_file_name);
 		file_put_contents($well_known_file_name, $security);
 
-		echo BOLD . GREEN . "SUCCESS\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 	}
 
 	final public static function generateHumans(array &$arguments, array &$phx_config): void
 	{
-		echo BOLD . " | humans.txt: " . RESET;
+		echo self::BOLD . " | humans.txt: " . self::RESET;
 
 		$personal_website = $phx_config["personal-website"] !== "" ? "Site: {$phx_config["personal-website"]}\n" : "";
 		$x = $phx_config["x"] !== "" ? "X: {$phx_config["x"]}\n" : "";
@@ -290,6 +292,6 @@ final class GenerateMetadataFilesService
 		static::deleteFile(file_name: $file_name);
 		file_put_contents($file_name, $humans);
 
-		echo BOLD . GREEN . "SUCCESS\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 	}
 }

@@ -12,13 +12,15 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
+use AndreaPeverelli\PhxCli\Help;
 
 trait GenerateIconset
 {
 	use Utils;
 	use Help;
-	use ImageProcessing;
 
 	private const GENERATE_ICONSET_COMMAND = "generate:iconset";
 	private const GENERATE_ICONSET_DESCRIPTION =

@@ -12,7 +12,10 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
+use AndreaPeverelli\PhxCli\ImageProcessing;
 
 final class GenerateIconsetService
 {
@@ -110,7 +113,7 @@ final class GenerateIconsetService
 		string &$monochrome_svg_path,
 	): array
 	{
-		echo BOLD . "Optimizing SVGs:\n" . RESET;
+		echo self::BOLD . "Optimizing SVGs:\n" . self::RESET;
 
 		$tmp = sys_get_temp_dir();
 
@@ -144,7 +147,7 @@ final class GenerateIconsetService
 
 	final public static function generateFavicons(array &$arguments, string &$optimized_svg_path): void
 	{
-		echo BOLD . "Generating favicons:\n" . RESET;
+		echo self::BOLD . "Generating favicons:\n" . self::RESET;
 
 		$output = $arguments["output"];
 
@@ -189,7 +192,7 @@ final class GenerateIconsetService
 
 		echo " | favicon.svg: ";
 		copy($optimized_svg_path, "$output/favicon.svg");
-		echo BOLD . GREEN . "SUCCESS\n\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n\n" . self::RESET;
 	}
 
 	final public static function generateAppleIcons(
@@ -198,7 +201,7 @@ final class GenerateIconsetService
 		string &$optimized_monochrome_svg_path,
 	): void
 	{
-		echo BOLD . "Generating Apple Icons:\n" . RESET;
+		echo self::BOLD . "Generating Apple Icons:\n" . self::RESET;
 
 		$output = $arguments["output"];
 
@@ -221,11 +224,11 @@ final class GenerateIconsetService
 
 		echo " | apple-touch-icon.png: ";
 		copy("$output/apple-touch-icon-180x180.png", "$output/apple-touch-icon.png");
-		echo BOLD . GREEN . "SUCCESS\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 
 		echo " | safari-pinned-tab.svg: ";
 		copy($optimized_monochrome_svg_path, "$output/safari-pinned-tab.svg");
-		echo BOLD . GREEN . "SUCCESS\n\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n\n" . self::RESET;
 	}
 
 	final public static function generateAndroidIcons(
@@ -234,7 +237,7 @@ final class GenerateIconsetService
 		string &$optimized_monochrome_svg_path,
 	): void
 	{
-		echo BOLD . "Generating Android Icons: \n" . RESET;
+		echo self::BOLD . "Generating Android Icons: \n" . self::RESET;
 
 		$output = $arguments["output"];
 		$verbose = $arguments["verbose"];
@@ -279,7 +282,7 @@ final class GenerateIconsetService
 
 	final public static function generateMicrosoftIcons(array &$arguments, string &$optimized_svg_path): void
 	{
-		echo BOLD . "Generating Microsoft Icons:\n" . RESET;
+		echo self::BOLD . "Generating Microsoft Icons:\n" . self::RESET;
 
 		$output = $arguments["output"];
 

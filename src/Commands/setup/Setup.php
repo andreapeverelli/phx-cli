@@ -12,7 +12,10 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
+use AndreaPeverelli\PhxCli\Help;
 
 trait Setup
 {

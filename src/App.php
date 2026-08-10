@@ -14,6 +14,15 @@
 
 namespace AndreaPeverelli\PhxCli;
 
+use AndreaPeverelli\PhxCli\Commands\Init;
+use AndreaPeverelli\PhxCli\Commands\RegisterProject;
+use AndreaPeverelli\PhxCli\Commands\Setup;
+use AndreaPeverelli\PhxCli\Commands\GenerateConfig;
+use AndreaPeverelli\PhxCli\Commands\GenerateIconset;
+use AndreaPeverelli\PhxCli\Commands\GeneratePalette;
+use AndreaPeverelli\PhxCli\Commands\GenerateMetadataFiles;
+use AndreaPeverelli\PhxCli\Commands\GenerateTypescale;
+
 final class App
 {
 	use Help;

@@ -12,7 +12,10 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
+use AndreaPeverelli\PhxCli\Help;
 
 trait GenerateMetadataFiles
 {
@@ -75,7 +78,7 @@ trait GenerateMetadataFiles
 			"palette" => $palette,
 		] = $files;
 
-		echo BOLD . "Generating metadata files:\n" . RESET;
+		echo self::BOLD . "Generating metadata files:\n" . self::RESET;
 
 		GenerateMetadataFilesService::generateManifest(
 			arguments: $arguments,

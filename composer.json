@@ -6,17 +6,16 @@
 	"license": "GPL-3.0",
 	"autoload": {
 		"psr-4": {
-			"AndreaPeverelli\\PhxCli\\": [
-				"src/",
-				"src/commands/",
-				"src/commands/init/",
-				"src/commands/register_project/",
-				"src/commands/setup/",
-				"src/commands/generate_config/",
-				"src/commands/generate_iconset/",
-				"src/commands/generate_palette/",
-				"src/commands/generate_metadata_files/",
-				"src/commands/generate_typescale/"
+			"AndreaPeverelli\\PhxCli\\": "src/",
+			"AndreaPeverelli\\PhxCli\\Commands\\": [
+				"src/Commands/init/",
+				"src/Commands/register_project/",
+				"src/Commands/setup/",
+				"src/Commands/generate_config/",
+				"src/Commands/generate_iconset/",
+				"src/Commands/generate_palette/",
+				"src/Commands/generate_metadata_files/",
+				"src/Commands/generate_typescale/"
 			]
 		}
 	},

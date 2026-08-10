@@ -12,7 +12,9 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
 
 final class SetupService
 {
@@ -62,7 +64,7 @@ final class SetupService
 
 	final public static function addVcsPhxRepos(): void
 	{
-		echo BOLD . "Adding PHX VCS repos to Composer: " . RESET;
+		echo self::BOLD . "Adding PHX VCS repos to Composer: " . self::RESET;
 
 		$project_root = static::getProjectRoot();
 		$composer_file_path = "$project_root/composer.json";
@@ -84,7 +86,7 @@ final class SetupService
 		static::deleteFile(file_name: $composer_file_path);
 		file_put_contents($composer_file_path, json_encode($composer, JSON_PRETTY_PRINT));
 
-		echo BOLD . GREEN . "SUCCESS\n" . RESET;
+		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 	}
 
 	final public static function installPhx(bool &$verbose): void

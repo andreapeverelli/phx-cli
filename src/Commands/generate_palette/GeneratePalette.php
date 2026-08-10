@@ -12,7 +12,10 @@
  *
  */
 
-namespace AndreaPeverelli\PhxCli;
+namespace AndreaPeverelli\PhxCli\Commands;
+
+use AndreaPeverelli\PhxCli\Utils;
+use AndreaPeverelli\PhxCli\Help;
 
 trait GeneratePalette
 {
@@ -59,7 +62,7 @@ trait GeneratePalette
 		$core_palette = GeneratePaletteService::generateCorePalette(arguments: $arguments);
 		$tonal_palettes = GeneratePaletteService::generateTonalPalettes(core_palette: $core_palette, verbose: $arguments["verbose"]);
 		$states_palette = GeneratePaletteService::bakeColorStates(tonal_palettes: $tonal_palettes, verbose: $arguments["verbose"]);
-		GeneratePaletteService::writePalette(arguments: $arguments, palette: array_merge($tonal_palettes, $states_palette));
+		GeneratePaletteService::writePalette(arguments: $arguments, palette: array_merge($tonal_palettes, ["states" => $states_palette]));
 
 		static::writeCliConfigs(arguments: $arguments, configs: self::GENERATE_PALETTE_CLI_CONFIGS);
 

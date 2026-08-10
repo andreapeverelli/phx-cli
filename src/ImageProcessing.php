@@ -14,9 +14,11 @@
 
 namespace AndreaPeverelli\PhxCli;
 
+use AndreaPeverelli\PhxCli\Utils\OsUtils;
+
 trait ImageProcessing
 {
-	use Utils;
+	use OsUtils;
 
 	private static function normalizeSvg(
 		string $input,
