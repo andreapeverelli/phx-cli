@@ -1,6 +1,6 @@
 pkgname=phx-cli
 pkgver=3.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="CLI companion for PHX framework."
 arch=("x86_64")
 url="https://github.com/andreapeverelli/phx-cli.git"
@@ -36,5 +36,7 @@ package() {
 		../vendor \
 		../src \
 		$pkgdir/usr/share/$pkgname
+	mkdir -p $pkgdir/usr/share/$pkgname/config
+	cp ../config/svgo-config.js $pkgdir/usr/share/$pkgname/config
 	install -Dm755 ../bin/phx $pkgdir/usr/bin/phx
 }
