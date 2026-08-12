@@ -89,9 +89,17 @@ final class SetupService
 		echo self::BOLD . self::GREEN . "SUCCESS\n" . self::RESET;
 	}
 
+	final public static function registerGithubToken(string &$github_token, bool &$verbose): void
+	{
+		static::runCommand(
+			description: ["Registering GitHub token:", "bold" => true, "new_line" => true],
+			command: "composer config --auth github-oauth.github.com $github_token",
+			verbose: $verbose,
+		);
+	}
+
 	final public static function installPhx(bool &$verbose): void
 	{
-		/*
 		static::runCommand(
 			description: ["Installing PHX-CORE:", "bold" => "true"],
 			command: "composer require andreapeverelli/phx-core",
@@ -102,6 +110,5 @@ final class SetupService
 			command: "composer require andreapeverelli/phx-ui",
 			verbose: $verbose,
 		);
-		 */
 	}
 }

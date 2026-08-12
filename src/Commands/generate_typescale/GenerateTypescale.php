@@ -26,9 +26,10 @@ trait GenerateTypescale
 	private const GENERATE_TYPESCALE_DESCRIPTION =
 		"Generate Material You based typescale.";
 
-	private static function getGenerateTypescaleArguments(): array|int
+	private static function getGenerateTypescaleArguments(bool $help = false): array|int
 	{
-		if(is_int($project_root = static::getProjectRoot())) return $project_root;
+		if($help) $project_root = "";
+			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
 			"--input" => ["help" => "FONT_FILE"],
@@ -57,8 +58,6 @@ trait GenerateTypescale
 	{
 		if(is_int($arguments = static::getGenerateTypescaleArguments())) return $arguments;
 		$arguments = static::getCommandArguments(argv: $argv, arguments: $arguments);
-
-		if(isset($arguments["help"])) return static::help(command: self::GENERATE_TYPESCALE_COMMAND);
 
 		GenerateTypescaleService::checkDependencies(verbose: $arguments["verbose"]);
 

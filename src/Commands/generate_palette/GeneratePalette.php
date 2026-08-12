@@ -26,9 +26,10 @@ trait GeneratePalette
 	private const GENERATE_PALETTE_DESCRIPTION =
 		"Generates sRGB/Display P3/Rec. 2020 tonal palettes using HCT Material You core palette based on an Hex source color.";
 
-	private static function getGeneratePaletteArguments(): array|int
+	private static function getGeneratePaletteArguments(bool $help = false): array|int
 	{
-		if(is_int($project_root = static::getProjectRoot())) return $project_root;
+		if($help) $project_root = "";
+			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
 			"--source-color" => [
@@ -52,10 +53,7 @@ trait GeneratePalette
 	private static function generatePalette(array &$argv): int
 	{
 		if($exit = static::loadCliConfigs(argv: $argv, configs: self::GENERATE_PALETTE_CLI_CONFIGS)) return $exit;
-
 		$arguments = static::getCommandArguments(argv: $argv, arguments: static::getGeneratePaletteArguments());
-
-		if(isset($arguments["help"])) return static::help(command: self::GENERATE_PALETTE_COMMAND);
 
 		GeneratePaletteService::checkDependencies(verbose: $arguments["verbose"]);
 

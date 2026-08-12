@@ -61,6 +61,8 @@ final class App
 			return static::help();
 		}
 
+		if(in_array("--help", $argv) && $command) return static::help(command: $command);
+
 		if($command === self::INIT_COMMAND) {
 			return static::init(argv: $argv);
 		}

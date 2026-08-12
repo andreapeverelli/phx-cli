@@ -26,7 +26,7 @@ trait RegisterProject
 	private const REGISTER_PROJECT_DESCRIPTION =
 		"Registers a directory to the user's projects list.";
 
-	private static function getRegisterProjectArguments(): array
+	private static function getRegisterProjectArguments(bool $help = false): array
 	{
 		return ["--verbose" => [false, "optional" => true]];
 	}
@@ -34,8 +34,6 @@ trait RegisterProject
 	private static function registerProject(array &$argv): int
 	{
 		$arguments = self::getCommandArguments(argv: $argv, arguments: static::getRegisterProjectArguments());
-
-		if(isset($arguments["help"])) return static::help(command: self::REGISTER_PROJECT_COMMAND);
 
 		$projects = RegisterProjectService::readProjectsFile();
 		$projects = RegisterProjectService::addProjectDirectory(projects: $projects);

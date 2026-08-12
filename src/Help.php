@@ -52,7 +52,7 @@ trait Help
 			$command_name = implode(" ", array_map("ucfirst", explode(":", $command)));
 			$description = $getDescription(s: $command);
 			$arguments_function_name = "get" . implode("", array_map("ucfirst", explode(":", str_replace("-", ":", $command)))) . "Arguments";
-			if(is_int($arguments = static::$arguments_function_name())) return $arguments;
+			if(is_int($arguments = static::$arguments_function_name(help: true))) return $arguments;
 
 			$command_structure = ["phx", $command];
 			foreach($arguments as $key => $value) {

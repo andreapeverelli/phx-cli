@@ -76,6 +76,7 @@ trait ArgumentsUtils
 		if(!isset($command_arguments["help"])) {
 			$parsed_arguments = static::parseArguments(arguments: array_slice($argv, 2));
 
+			$has_user_prompted = false;
 			foreach($arguments as $key => $value) {
 				$new_key = ltrim($key, "-");
 
@@ -83,6 +84,7 @@ trait ArgumentsUtils
 				else if(isset($value[0])) $command_arguments[$new_key] = $value[0];
 
 				if(!isset($parsed_arguments[$key]) && $new_key !== "verbose") {
+					$has_user_prompted = true;
 					$format = isset($value["format"]) ? " ({$value["format"]})" : "";
 					$user_input = static::askUserInput(
 						prompt: implode(" ", array_map("ucfirst", explode("_", strtolower($value["help"])))) . "$format",
@@ -100,6 +102,8 @@ trait ArgumentsUtils
 						$command_arguments[$new_key] = static::uriSanitizer(value: $command_arguments[$new_key]);
 	}
 			}
+
+			if($has_user_prompted) echo "\n";
 		}
 
 		return $command_arguments;

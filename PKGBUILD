@@ -2,21 +2,21 @@ pkgname=phx-cli
 pkgver=3.0.0
 pkgrel=1
 pkgdesc="CLI companion for PHX framework."
-arch=('any')
+arch=("x86_64")
 url="https://github.com/andreapeverelli/phx-cli.git"
-license=('GPL-3.0')
+license=("GPL-3.0")
+
+makedepends=("php" "composer")
 
 depends=(
-	'php'
-	'composer'
-	'frankenphp'
-	'librsvg'
-	'imagemagick'
-	'inkscape'
-	'svgo'
-	'phx-core-palette'
-	'phx-tonal-palette'
-	'phx-font-metrics'
+	"librsvg"
+	"imagemagick"
+	"inkscape"
+	"svgo"
+	"phx-core-palette"
+	"phx-tonal-palettes"
+	"phx-color-states"
+	"phx-font-metrics"
 )
 
 build() {

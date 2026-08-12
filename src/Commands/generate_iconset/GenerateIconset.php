@@ -26,9 +26,10 @@ trait GenerateIconset
 	private const GENERATE_ICONSET_DESCRIPTION =
 		"Generates favicon/Apple/Android/Microsoft/OpenGraph/Twitter icons from an SVG.";
 
-	private static function getGenerateIconsetArguments(): array|int
+	private static function getGenerateIconsetArguments(bool $help = false): array|int
 	{
-		if(is_int($project_root = static::getProjectRoot())) return $project_root;
+		if($help) $project_root = "";
+			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
 			"--input" => ["help" => "SVG_FILE"],
@@ -46,8 +47,6 @@ trait GenerateIconset
 	{
 		if(is_int($arguments = static::getGenerateIconsetArguments())) return $arguments;
 		$arguments = static::getCommandArguments(argv: $argv, arguments: $arguments);
-
-		if(isset($arguments["help"])) return static::help(command: self::GENERATE_ICONSET_COMMAND);
 
 		GenerateIconsetService::checkDependencies(verbose: $arguments["verbose"]);
 

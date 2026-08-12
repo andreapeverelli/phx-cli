@@ -26,9 +26,10 @@ trait GenerateConfig
 	private const GENERATE_CONFIG_DESCRIPTION =
 		"Generates a project configuration interactivelly.";
 
-	private static function getGenerateConfigArguments(): array|int
+	private static function getGenerateConfigArguments(bool $help = false): array|int
 	{
-		if(is_int($project_root = static::getProjectRoot())) return $project_root;
+		if($help) $project_root = "";
+			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
 			"--app-name" => ["help" => "APP_NAME"],
@@ -62,10 +63,7 @@ trait GenerateConfig
 	private static function generateConfig(array &$argv): int
 	{
 		if($exit = static::loadCliConfigs(argv: $argv, configs: self::GENERATE_CONFIG_CLI_CONFIGS)) return $exit;
-
 		$arguments = static::getCommandArguments(argv: $argv, arguments: static::getGenerateConfigArguments());
-
-		if(isset($arguments["help"])) return static::help(command: self::GENERATE_CONFIG_COMMAND);
 
 		$config = GenerateConfigService::makeConfig(arguments: $arguments);
 		GenerateConfigService::writeConfig(arguments: $arguments, config: $config);

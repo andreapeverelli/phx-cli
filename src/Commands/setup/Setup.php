@@ -26,11 +26,13 @@ trait Setup
 	private const SETUP_DESCRIPTION =
 			"Installs PHX and its dependencies.";
 
-	private static function getSetupArguments(): array|int
+	private static function getSetupArguments(bool $help = false): array|int
 	{
-		if(is_int($project_root = static::getProjectRoot())) return $project_root;
+		if($help) $project_root = "";
+			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
+			"--github-token" => ["help" => "GITHUB_TOKEN"],
 			"--phx-config" => [
 				"$project_root/phx.config.json",
 				"help" => "PHX_CONFIG_FILE",
@@ -48,14 +50,12 @@ trait Setup
 	private static function setup(array &$argv): int
 	{
 		if($exit = static::loadCliConfigs(argv: $argv, configs: self::SETUP_CLI_CONFIGS)) return $exit;
-
 		$arguments = static::getCommandArguments(argv: $argv, arguments: static::getSetupArguments());
-
-		if(isset($arguments["help"])) return static::help(command: self::SETUP_COMMAND);
 
 		if(is_int($phx_config = SetupService::readConfigFile(phx_config: $arguments["phx-config"]))) return $phx_config;
 		SetupService::initComposer(phx_config: $phx_config, verbose: $arguments["verbose"]);
 		SetupService::addVcsPhxRepos();
+		SetupService::registerGithubToken(github_token: $arguments["github-token"], verbose: $arguments["verbose"]);
 		SetupService::installPhx(verbose: $arguments["verbose"]);
 
 		static::successMessage(message: "PHX project setup done.");

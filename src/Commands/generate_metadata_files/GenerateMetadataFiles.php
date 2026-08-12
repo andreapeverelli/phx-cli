@@ -26,9 +26,10 @@ trait GenerateMetadataFiles
 	private const GENERATE_METADATA_FILES_DESCRIPTION =
 		"Generates manifest/browserconfig/robots/security/humans metadata files based on configurations.";
 
-	private static function getGenerateMetadataFilesArguments(): array|int
+	private static function getGenerateMetadataFilesArguments(bool $help = false): array|int
 	{
-		if(is_int($project_root = static::getProjectRoot())) return $project_root;
+		if($help) $project_root = "";
+			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
 			"--phx-config" => [
@@ -67,10 +68,7 @@ trait GenerateMetadataFiles
 	private static function generateMetadataFiles(array &$argv): int
 	{
 		if($exit = static::loadCliConfigs(argv: $argv, configs: self::GENERATE_METADATA_FILES_CLI_CONFIGS)) return $exit;
-
 		$arguments = static::getCommandArguments(argv: $argv, arguments: static::getGenerateMetadataFilesArguments());
-
-		if(isset($arguments["help"])) return static::help(command: self::GENERATE_METADATA_FILES_COMMAND);
 
 		if(is_int($files = GenerateMetadataFilesService::importFiles(arguments: $arguments))) return $files;
 		[

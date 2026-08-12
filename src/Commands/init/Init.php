@@ -31,15 +31,15 @@ trait Init
 	private const INIT_DESCRIPTION =
 		"Initialize a new PHX project.";
 
-	private static function getInitArguments(): array|int
+	private static function getInitArguments(bool $help = false): array|int
 	{
-		if(is_int($register_project_arguments = static::getRegisterProjectArguments())) return $register_project_arguments;
-		if(is_int($generate_config_arguments = static::getGenerateConfigArguments())) return $generate_config_arguments;
-		if(is_int($setup_arguments = static::getSetupArguments())) return $setup_arguments;
-		if(is_int($generate_iconset_arguments = static::getGenerateIconsetArguments())) return $generate_iconset_arguments;
-		if(is_int($generate_palette_arguments = static::getGeneratePaletteArguments())) return $generate_palette_arguments;
-		if(is_int($generate_metadata_files_arguments = static::getGenerateMetadataFilesArguments())) return $generate_metadata_files_arguments;
-		if(is_int($generate_typescale_arguments = static::getGenerateTypescaleArguments())) return $generate_typescale_arguments;
+		$register_project_arguments = static::getRegisterProjectArguments();
+		if(is_int($generate_config_arguments = static::getGenerateConfigArguments(help: $help))) return $generate_config_arguments;
+		if(is_int($setup_arguments = static::getSetupArguments(help: $help))) return $setup_arguments;
+		if(is_int($generate_iconset_arguments = static::getGenerateIconsetArguments(help: $help))) return $generate_iconset_arguments;
+		if(is_int($generate_palette_arguments = static::getGeneratePaletteArguments(help: $help))) return $generate_palette_arguments;
+		if(is_int($generate_metadata_files_arguments = static::getGenerateMetadataFilesArguments(help: $help))) return $generate_metadata_files_arguments;
+		if(is_int($generate_typescale_arguments = static::getGenerateTypescaleArguments(help: $help))) return $generate_typescale_arguments;
 
 		$arguments = [
 			...$register_project_arguments,
@@ -58,8 +58,6 @@ trait Init
 
 	private static function init(array &$argv): int
 	{
-		if(in_array("--help", $argv)) return static::help(command: self::INIT_COMMAND);
-
 		static::successMessage(message: "Welcome to PHX.\nInitialization process is starting.");
 
 		if($exit = static::registerProject(argv: $argv)) return $exit;
