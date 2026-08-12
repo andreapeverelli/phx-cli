@@ -53,8 +53,9 @@ trait Setup
 		$arguments = static::getCommandArguments(argv: $argv, arguments: static::getSetupArguments());
 
 		if(is_int($phx_config = SetupService::readConfigFile(phx_config: $arguments["phx-config"]))) return $phx_config;
+
 		SetupService::initComposer(phx_config: $phx_config, verbose: $arguments["verbose"]);
-		SetupService::addVcsPhxRepos();
+		SetupService::customizeComposerJson(phx_config: $phx_config);
 		SetupService::registerGithubToken(github_token: $arguments["github-token"], verbose: $arguments["verbose"]);
 		SetupService::installPhx(verbose: $arguments["verbose"]);
 

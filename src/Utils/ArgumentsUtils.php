@@ -86,8 +86,10 @@ trait ArgumentsUtils
 				if(!isset($parsed_arguments[$key]) && $new_key !== "verbose") {
 					$has_user_prompted = true;
 					$format = isset($value["format"]) ? " ({$value["format"]})" : "";
+					$default = isset($value[0]) ? " (default: {$value[0]})" : "";
+
 					$user_input = static::askUserInput(
-						prompt: implode(" ", array_map("ucfirst", explode("_", strtolower($value["help"])))) . "$format",
+						prompt: implode(" ", array_map("ucfirst", explode("_", strtolower($value["help"])))) . "$format$default",
 						optional: isset($value["optional"]) ? true : false,
 					);
 					if($user_input !== "" || !isset($value[0])) $command_arguments[$new_key] = $user_input;
@@ -121,6 +123,9 @@ trait ArgumentsUtils
 
 	private static function pathSanitizer(string $value, bool $is_file): string
 	{
+		$home = getenv("HOME");
+		$value = str_replace("~", $home, $value);
+
 		if(str_ends_with($value, "/")) $value .= ".";
 
 		$filename = basename($value) !== "." ? "/" . basename($value) : "";

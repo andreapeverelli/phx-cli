@@ -120,11 +120,11 @@ trait OsUtils
 	private static function askUserInput(string $prompt, bool $optional = false): string
 	{
 		if($optional) {
-			return trim(readline("$prompt (optional): "));
+			return trim(readline(self::BOLD . "$prompt (optional): " . self::RESET));
 		} else {
 			$input = "";
 			do {
-				$input = trim(readline("$prompt: "));
+				$input = trim(readline(self::BOLD . "$prompt: " . self::RESET));
 			} while($input === "");
 
 			return $input;

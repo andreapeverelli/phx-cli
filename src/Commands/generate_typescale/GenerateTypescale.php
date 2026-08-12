@@ -32,17 +32,40 @@ trait GenerateTypescale
 			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
-			"--input" => ["help" => "FONT_FILE"],
+			"--input" => ["help" => "FONT_FILE", "sanitizer" => "file-path"],
 			"--weight-axis" => [
 				"wght",
 				"help" => "WEIGHT_AXIS",
 				"optional" => true,
 			],
-			"--input-support" => ["help" => "SUPPORT_FONT_FILE", "optional" => true],
+			"--italic" => [
+				"",
+				"help" => "ITALIC_FONT_FILE",
+				"optional" => true,
+				"sanitizer" => "file-path",
+			],
+			"--ofl" => ["help" => "OFL_FILE", "sanitizer" => "file-path"],
+			"--support-input" => [
+				"",
+				"help" => "SUPPORT_FONT_FILE",
+				"optional" => true,
+			],
 			"--support-weight-axis" => [
 				"wght",
 				"help" => "WEIGHT_AXIS",
 				"optional" => true,
+			],
+			"--support-italic" => [
+				"",
+				"help" => "ITALIC_SUPPORT_FONT_FILE",
+				"optional" => true,
+				"sanitizer" => "file-path",
+			],
+			"--support-ofl" => [
+				"",
+				"help" => "OFL_SUPPORT_FONT_FILE",
+				"optional" => true,
+				"sanitizer" => "file-path",
 			],
 			"--output" => [
 				"$project_root/typescale.json",
@@ -67,9 +90,9 @@ trait GenerateTypescale
 			description: "Generating main font metrics:",
 			verbose: $arguments["verbose"],
 		);
-		if($arguments["input-support"])
+		if($arguments["support-input"])
 			$support_font_metrics = GenerateTypescaleService::getFontMetrics(
-				input: $arguments["input-support"],
+				input: $arguments["support-input"],
 				weight_axis: $arguments["support-weight-axis"],
 				description: "Generating support font metrics:",
 				verbose: $arguments["verbose"],
@@ -77,10 +100,13 @@ trait GenerateTypescale
 
 		echo self::BOLD . "Generating typescales:\n" . self::RESET;
 
-		$typescale = GenerateTypescaleService::generateHeadingTypescale(font_metrics: $font_metrics);
+		$typescale = GenerateTypescaleService::generateHeadingTypescale(font_metrics: $font_metrics, italic: $arguments["italic"]);
 
-		$font_metrics = $arguments["input-support"] ? $support_font_metrics : $font_metrics;
-		$typescale = array_merge($typescale, GenerateTypescaleService::generateSupportTypescale(font_metrics: $font_metrics));
+		$font_metrics = $arguments["support-input"] ? $support_font_metrics : $font_metrics;
+		$italic = $arguments["support-input"] ? $arguments["support-italic"] : $arguments["italic"];
+
+		$typescale = array_merge($typescale, GenerateTypescaleService::generateSupportTypescale(font_metrics: $font_metrics, italic : $italic));
+		echo "\n";
  
 		GenerateTypescaleService::writeTypescale(typescale: $typescale, output: $arguments["output"]);
 		GenerateTypescaleService::copyFonts(arguments: $arguments);

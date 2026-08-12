@@ -32,15 +32,16 @@ trait GenerateConfig
 			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
-			"--app-name" => ["help" => "APP_NAME"],
-			"--app-short-name" => ["help" => "APP_SHORT_NAME"],
-			"--vendor" => ["help" => "VENDOR"],
+			"--app-name" => ["help" => "APP_NAME", "format" => "lowcase no space"],
+			"--app-short-name" => ["help" => "APP_SHORT_NAME", "format" => "lowcase no space"],
+			"--vendor" => ["help" => "VENDOR", "format" => "lowcase no space"],
 			"--description" => ["help" => "DESCRIPTION"],
+			"--version" => ["help" => "VERSION"],
 			"--license" => ["help" => "LICENSE"],
 			"--domain" => ["help" => "DOMAIN"],
 			"--homepage" => ["help" => "HOMEPAGE", "optional" => true],
 			"--languages" => ["help" => "LANGUAGES"],
-			"--categories" => ["help" => "CATEGORIES"],
+			"--categories" => ["help" => "CATEGORIES", "format" => "webmanifest"],
 			"--name-surname" => ["help" => "NAME_SURNAME"],
 			"--email" => ["help" => "EMAIL"],
 			"--personal-website" => ["help" => "PERSONAL_WEBSITE", "optional" => true],

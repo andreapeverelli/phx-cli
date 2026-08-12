@@ -228,7 +228,7 @@ final class GenerateTypescaleService
 		), true);
 	}
 
-	final public static function generateHeadingTypescale(array &$font_metrics): array
+	final public static function generateHeadingTypescale(array &$font_metrics, false|string &$italic): array
 	{
 		$roles = ["display", "headline", "title"];
 		$sub_roles = ["large", "medium", "small"];
@@ -244,10 +244,12 @@ final class GenerateTypescaleService
 			}
 		}
 
+		$typescale["italic"] = $italic;
+
 		return $typescale;
 	}
 
-	final public static function generateSupportTypescale(array &$font_metrics): array
+	final public static function generateSupportTypescale(array &$font_metrics, false|string &$italic): array
 	{
 		$roles = ["body", "label"];
 		$sub_roles = ["large", "medium", "small"];
@@ -262,6 +264,8 @@ final class GenerateTypescaleService
 				);
 			}
 		}
+
+		$typescale["italic"] = $italic;
 
 		return $typescale;
 	}
@@ -312,13 +316,23 @@ final class GenerateTypescaleService
 
 	final public static function copyFonts(array &$arguments): void
 	{
+		echo self::BOLD . "Copying fonts assets: " . self::RESET;
+
 		$project_root = static::getProjectRoot();
 
-		$input_support = $arguments["input-support"];
+		$italic = $arguments["italic"];
+		$ofl = $arguments["ofl"];
+		$support_input = $arguments["support-input"];
+		$support_italic = $arguments["support-italic"];
+		$support_ofl = $arguments["support-ofl"];
 		$verbose = $arguments["verbose"];
 
 		$input_filename = pathinfo($arguments["input"])["basename"];
-		if($input_support) $input_support_filename = pathinfo($input_support)["basename"];
+		if($italic) $italic_filename = pathinfo($italic)["basename"];
+		if($ofl) $ofl_filename = pathinfo($ofl)["basename"];
+		if($support_input) $support_input_filename = pathinfo($support_input)["basename"];
+		if($support_italic) $support_italic_filename = pathinfo($support_italic)["basename"];
+		if($support_ofl) $support_ofl_filename = pathinfo($support_ofl)["basename"];
 
 		$fonts_directory = "$project_root/public/fonts";
 		static::ensureDirectoryExists(directory: $fonts_directory, verbose: $verbose);
@@ -327,11 +341,38 @@ final class GenerateTypescaleService
 			command: "cp {$arguments["input"]} $fonts_directory/$input_filename",
 			verbose: $verbose,
 		);
-		if($input_support) {
+		if($italic) {
 			static::runCommand(
-				command: "cp $input_support $fonts_directory/$input_support_filename",
+				command: "cp $italic $fonts_directory/$italic_filename",
 				verbose: $verbose,
 			);
 		}
+		if($ofl) {
+			static::runCommand(
+				command: "cp $ofl $fonts_directory/$ofl_filename",
+				verbose: $verbose,
+			);
+		}
+
+		if($support_input) {
+			static::runCommand(
+				command: "cp $support_input $fonts_directory/$support_input_filename",
+				verbose: $verbose,
+			);
+		}
+		if($support_italic) {
+			static::runCommand(
+				command: "cp $support_italic $fonts_directory/$support_italic_filename",
+				verbose: $verbose,
+			);
+		}
+		if($support_ofl) {
+			static::runCommand(
+				command: "cp $support_ofl $fonts_directory/$support_ofl_filename",
+				verbose: $verbose,
+			);
+		}
+
+		echo self::BOLD . self::GREEN . "SUCCESS\n\n" . self::RESET;
 	}
 }

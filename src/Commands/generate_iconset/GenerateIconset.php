@@ -32,7 +32,7 @@ trait GenerateIconset
 			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
-			"--input" => ["help" => "SVG_FILE"],
+			"--input" => ["help" => "SVG_FILE", "sanitizer" => "file-path"],
 			"--output" => [
 				"$project_root/public/icons",
 				"help" => "OUTPUT_DIRECTORY",

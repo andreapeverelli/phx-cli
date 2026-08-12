@@ -62,14 +62,16 @@ final class SetupService
 		);
 	}
 
-	final public static function addVcsPhxRepos(): void
+	final public static function customizeComposerJson(array &$phx_config): void
 	{
-		echo self::BOLD . "Adding PHX VCS repos to Composer: " . self::RESET;
+		echo self::BOLD . "Setting up composer.json: " . self::RESET;
 
 		$project_root = static::getProjectRoot();
 		$composer_file_path = "$project_root/composer.json";
 
 		$composer = json_decode(file_get_contents($composer_file_path), true);
+
+		$composer["version"] = $phx_config["version"];
 
 		$composer["repositories"] = [
 			[
