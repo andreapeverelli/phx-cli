@@ -3,6 +3,18 @@ All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog,
 and this project adheres to Semantic Versioning.
 
+## [3.0.1] 2026-08-13
+
+### Added
+ - generate:typescale fonts name, italic and OFL support
+ - generate:typescale output json file and font names are supported from cli config file
+ - generate:config and setup support project version
+ - command arguments supports argument dependency
+
+### Updated
+ - specified input prompts format and defaults
+ - generate:typescale service got cleaned from the constants
+
 ## [3.0.0] 2026-08-12
 
 ### Added

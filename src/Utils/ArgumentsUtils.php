@@ -83,7 +83,20 @@ trait ArgumentsUtils
 				if(isset($parsed_arguments[$key])) $command_arguments[$new_key] = $parsed_arguments[$key];
 				else if(isset($value[0])) $command_arguments[$new_key] = $value[0];
 
-				if(!isset($parsed_arguments[$key]) && $new_key !== "verbose") {
+				if(
+					// if PHX-CLI should ask user input
+					(!isset($parsed_arguments[$key]) && $new_key !== "verbose") &&
+					// if optional => dependency doesn't exists or got satisfied
+					(
+						!isset($value["optional"]) ||
+						!isset($value["depends"]) ||
+						(
+							isset($value["depends"]) &&
+							isset($command_arguments[$value["depends"]]) &&
+							$command_arguments[$value["depends"]] !== ""
+						)
+					)
+				) {
 					$has_user_prompted = true;
 					$format = isset($value["format"]) ? " ({$value["format"]})" : "";
 					$default = isset($value[0]) ? " (default: {$value[0]})" : "";
@@ -123,13 +136,17 @@ trait ArgumentsUtils
 
 	private static function pathSanitizer(string $value, bool $is_file): string
 	{
+		if($value === "") return $value;
+
 		$home = getenv("HOME");
 		$value = str_replace("~", $home, $value);
 
 		if(str_ends_with($value, "/")) $value .= ".";
 
 		$filename = basename($value) !== "." ? "/" . basename($value) : "";
-		static::ensureDirectoryExists(directory: $is_file ? substr($value, 0, -strlen($filename)) : $value, verbose: false);
+		$directory = $is_file ? substr($value, 0, -strlen($filename)) : $value;
+		if($directory !== "")
+			static::ensureDirectoryExists(directory: $directory, verbose: false);
 		$dirpath = realpath(dirname($value));
 
 		$value = "$dirpath$filename";

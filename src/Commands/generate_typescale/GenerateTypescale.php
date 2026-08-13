@@ -32,6 +32,7 @@ trait GenerateTypescale
 			else if(is_int($project_root = static::getProjectRoot())) return $project_root;
 
 		return [
+			"--font-name" => ["help" => "FONT_NAME"],
 			"--input" => ["help" => "FONT_FILE", "sanitizer" => "file-path"],
 			"--weight-axis" => [
 				"wght",
@@ -45,27 +46,37 @@ trait GenerateTypescale
 				"sanitizer" => "file-path",
 			],
 			"--ofl" => ["help" => "OFL_FILE", "sanitizer" => "file-path"],
+			"--support-font-name" => [
+				"",
+				"help" => "SUPPORT_FONT_NAME",
+				"optional" => true,
+			],
 			"--support-input" => [
 				"",
 				"help" => "SUPPORT_FONT_FILE",
 				"optional" => true,
+				"sanitizer" => "file-path",
+				"depends" => "support-font-name"
 			],
 			"--support-weight-axis" => [
 				"wght",
 				"help" => "WEIGHT_AXIS",
 				"optional" => true,
+				"depends" => "support-font-name"
 			],
 			"--support-italic" => [
 				"",
 				"help" => "ITALIC_SUPPORT_FONT_FILE",
 				"optional" => true,
 				"sanitizer" => "file-path",
+				"depends" => "support-font-name"
 			],
 			"--support-ofl" => [
 				"",
 				"help" => "OFL_SUPPORT_FONT_FILE",
 				"optional" => true,
 				"sanitizer" => "file-path",
+				"depends" => "support-font-name"
 			],
 			"--output" => [
 				"$project_root/typescale.json",
@@ -77,10 +88,16 @@ trait GenerateTypescale
 		];
 	}
 
+	private const GENERATE_TYPESCALE_CLI_CONFIGS = [
+		["argument" => "output", "config" => "typescale-config-path"],
+		["argument" => "font-name", "config" => "main-font-name"],
+		["argument" => "support-font-name", "config" => "support-font-name"],
+	];
+
 	private static function generateTypescale(array &$argv): int
 	{
-		if(is_int($arguments = static::getGenerateTypescaleArguments())) return $arguments;
-		$arguments = static::getCommandArguments(argv: $argv, arguments: $arguments);
+		if($exit = static::loadCliConfigs(argv: $argv, configs: [self::GENERATE_TYPESCALE_CLI_CONFIGS[0]])) return $exit;
+		$arguments = static::getCommandArguments(argv: $argv, arguments: static::getGenerateTypescaleArguments());
 
 		GenerateTypescaleService::checkDependencies(verbose: $arguments["verbose"]);
 
@@ -90,7 +107,7 @@ trait GenerateTypescale
 			description: "Generating main font metrics:",
 			verbose: $arguments["verbose"],
 		);
-		if($arguments["support-input"])
+		if($arguments["support-input"] !== "")
 			$support_font_metrics = GenerateTypescaleService::getFontMetrics(
 				input: $arguments["support-input"],
 				weight_axis: $arguments["support-weight-axis"],
@@ -100,16 +117,27 @@ trait GenerateTypescale
 
 		echo self::BOLD . "Generating typescales:\n" . self::RESET;
 
-		$typescale = GenerateTypescaleService::generateHeadingTypescale(font_metrics: $font_metrics, italic: $arguments["italic"]);
+		$typescale = GenerateTypescaleService::generateHeadingTypescale(
+			font_name: $arguments["font-name"],
+			font_metrics: $font_metrics,
+			italic: $arguments["italic"],
+		);
 
-		$font_metrics = $arguments["support-input"] ? $support_font_metrics : $font_metrics;
-		$italic = $arguments["support-input"] ? $arguments["support-italic"] : $arguments["italic"];
+		$font_name = $arguments["support-input"] !== "" ? $arguments["support-font-name"] : $arguments["font-name"];
+		$font_metrics = $arguments["support-input"] !== "" ? $support_font_metrics : $font_metrics;
+		$italic = $arguments["support-input"] !== "" ? $arguments["support-italic"] : $arguments["italic"];
 
-		$typescale = array_merge($typescale, GenerateTypescaleService::generateSupportTypescale(font_metrics: $font_metrics, italic : $italic));
+		$typescale = array_merge($typescale, GenerateTypescaleService::generateSupportTypescale(
+			font_name: $font_name,
+			font_metrics: $font_metrics,
+			italic : $italic,
+		));
 		echo "\n";
  
 		GenerateTypescaleService::writeTypescale(typescale: $typescale, output: $arguments["output"]);
 		GenerateTypescaleService::copyFonts(arguments: $arguments);
+
+		static::writeCliConfigs(arguments: $arguments, configs: self::GENERATE_TYPESCALE_CLI_CONFIGS);
 
 		static::successMessage(message: "Typescale generated in", output: $arguments["output"]);
 
