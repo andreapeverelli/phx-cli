@@ -84,6 +84,13 @@ trait ArgumentsUtils
 				else if(isset($value[0])) $command_arguments[$new_key] = $value[0];
 
 				if(
+					isset($value["optional"]) &&
+					isset($value["required-if"]) &&
+					isset($command_arguments[$value["required-if"]]) &&
+					$command_arguments[$value["required-if"]] !== ""
+				) unset($value["optional"]);
+
+				if(
 					// if PHX-CLI should ask user input
 					(!isset($parsed_arguments[$key]) && $new_key !== "verbose") &&
 					// if optional => dependency doesn't exists or got satisfied

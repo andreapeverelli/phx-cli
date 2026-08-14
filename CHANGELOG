@@ -3,6 +3,11 @@ All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog,
 and this project adheres to Semantic Versioning.
 
+## [3.0.2] 2026-08-14
+
+### Added
+ - optional command arguments can be required if another argument is set
+
 ## [3.0.1] 2026-08-13
 
 ### Added

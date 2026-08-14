@@ -56,7 +56,8 @@ trait GenerateTypescale
 				"help" => "SUPPORT_FONT_FILE",
 				"optional" => true,
 				"sanitizer" => "file-path",
-				"depends" => "support-font-name"
+				"depends" => "support-font-name",
+				"required-if" => "support-font-name",
 			],
 			"--support-weight-axis" => [
 				"wght",
@@ -76,7 +77,8 @@ trait GenerateTypescale
 				"help" => "OFL_SUPPORT_FONT_FILE",
 				"optional" => true,
 				"sanitizer" => "file-path",
-				"depends" => "support-font-name"
+				"depends" => "support-font-name",
+				"required-if" => "support-font-name",
 			],
 			"--output" => [
 				"$project_root/typescale.json",
