@@ -45,7 +45,7 @@ final class GenerateMetadataFilesService
 		}
 
 		return [
-			"phx_config" => json_decode(file_get_contents($arguments["phx-config"]), true),
+			"phx-config" => json_decode(file_get_contents($arguments["phx-config"]), true),
 			"palette" => json_decode(file_get_contents($arguments["palette"]), true),
 		];
 	}

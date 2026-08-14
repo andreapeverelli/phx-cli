@@ -61,6 +61,7 @@ trait GenerateMetadataFiles
 	}
 
 	private const GENERATE_METADATA_FILES_CLI_CONFIGS = [
+		["argument" => "icons-uri", "config" => "icons-uri"],
 		["argument" => "phx-config", "config" => "phx-config-path"],
 		["argument" => "palette", "config" => "palette-path"],
 	];
@@ -72,7 +73,7 @@ trait GenerateMetadataFiles
 
 		if(is_int($files = GenerateMetadataFilesService::importFiles(arguments: $arguments))) return $files;
 		[
-			"phx_config" => $phx_config,
+			"phx-config" => $phx_config,
 			"palette" => $palette,
 		] = $files;
 
@@ -91,6 +92,8 @@ trait GenerateMetadataFiles
 		GenerateMetadataFilesService::generateRobots(arguments: $arguments, phx_config: $phx_config);
 		GenerateMetadataFilesService::generateSecurity(arguments: $arguments, phx_config: $phx_config);
 		GenerateMetadataFilesService::generateHumans(arguments: $arguments, phx_config: $phx_config);
+
+		static::writeCliConfigs(arguments: $arguments, configs: [self::GENERATE_METADATA_FILES_CLI_CONFIGS[0]]);
 
 		static::successMessage(message: "Files metadata created in", output: $arguments["output"]);
 

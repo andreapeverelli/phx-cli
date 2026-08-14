@@ -51,7 +51,7 @@ trait GenerateConfig
 				"$project_root/phx.config.json",
 				"help" => "OUTPUT_FILE",
 				"optional" => true,
-				"sanitizer" => "path",
+				"sanitizer" => "file-path",
 			],
 			"--verbose" => [false, "optional" => true],
 		];
