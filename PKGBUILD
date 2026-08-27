@@ -1,5 +1,5 @@
 pkgname=phx-cli
-pkgver=3.1.2
+pkgver=3.1.3
 pkgrel=1
 pkgdesc="CLI companion for PHX framework."
 arch=("x86_64")
