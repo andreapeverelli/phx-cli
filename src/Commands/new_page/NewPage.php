@@ -58,7 +58,8 @@ trait NewPage
 			"palette" => $palette,
 		] = $files;
 
-		$page = NewPageService::generatePage(arguments: $arguments, phx_config: $phx_config, palette: $palette);
+		$html = NewPageService::generateHtml(arguments: $arguments, phx_config: $phx_config, palette: $palette);
+		$page = NewPageService::generatePage(html: $html);
 		NewPageService::writePage(arguments: $arguments, page: $page);
 
 		static::successMessage(message: "Page generated in", output: "{$arguments["output"]}/{$arguments["filename"]}");

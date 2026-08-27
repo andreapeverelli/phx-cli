@@ -274,7 +274,7 @@ trait PaletteConstants
 					],
 					"dark" => [
 						"default-contrast" => 10,
-						"high-contrast" => 100,
+						"high-contrast" => 10,
 					],
 				],
 				"background-of" => ["on-surface", "surface-tint", "role"],

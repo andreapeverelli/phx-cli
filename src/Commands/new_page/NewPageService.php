@@ -18,7 +18,7 @@ final class NewPageService
 {
 	private function __construct() {}
 
-	final public static function generatePage(
+	final public static function generateHtml(
 		array &$arguments,
 		array &$phx_config,
 		array &$palette,
@@ -29,8 +29,8 @@ final class NewPageService
 		$description = $arguments["descriptions"];
 		$icons_uri = $arguments["icons-uri"];
 
-		$app_name = ;
-		$url = ;
+		$app_name = implode(" ", array_map("ucfirst", explode("_", $phx_config["app-name"])));
+		$url = $phx_config("homepage");
 
 		return <<<HTML
 		<!doctype html>
@@ -151,5 +151,10 @@ final class NewPageService
 		<body />
 		</html>
 		HTML;
+	}
+
+	final public static function generatePage(): string
+	{
+		
 	}
 }
