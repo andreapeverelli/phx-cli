@@ -50,6 +50,7 @@ final class GeneratePaletteService
 	}
 
 	private static function indexColor(
+		array &$oklch,
 		string &$srgb,
 		array &$display_p3,
 		array &$rec2020,
@@ -57,6 +58,11 @@ final class GeneratePaletteService
 	): array
 	{
 		return [
+			"oklch" => [
+				"r" => $oklch[0],
+				"g" => $oklch[1],
+				"b" => $oklch[2],
+			],
 			"srgb" => $srgb,
 			"display-p3" => [
 				"r" => $display_p3[0],

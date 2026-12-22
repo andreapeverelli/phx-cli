@@ -22,7 +22,7 @@ trait TonalPalettesService
 
 	final public static function generateTonalPalettes(array $core_palette, bool &$verbose): array
 	{
-		echo self::BOLD . "Generating sRGB/Display P3/Rec. 2020 tonal palettes: " . self::RESET;
+		echo self::BOLD . "Generating OkLch/sRGB/Display P3/Rec. 2020 tonal palettes: " . self::RESET;
 
 		$base_colors = array_merge(
 			self::BASE_COLORS_PROPERTIES,
@@ -77,6 +77,7 @@ trait TonalPalettesService
 
 			foreach($tonal_palette as $i => $tone) {
 				$palette[$color][self::TONES[$i]] = static::indexColor(
+					oklch: $tone["oklch"],
 					srgb: $tone["srgb"],
 					display_p3: $tone["display-p3"],
 					rec2020: $tone["rec2020"],

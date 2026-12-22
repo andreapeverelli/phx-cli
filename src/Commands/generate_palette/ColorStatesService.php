@@ -90,6 +90,7 @@ trait ColorStatesService
 
             foreach ($color_state as $i => $opacity_state) {
                 array_push($_color_states[$background][$foreground][$theme][$contrast], static::indexColor(
+                    oklch: $opacity_state["oklch"],
                     srgb: $opacity_state["srgb"],
                     display_p3: $opacity_state["display-p3"],
                     rec2020: $opacity_state["rec2020"],
