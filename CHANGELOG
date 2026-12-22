@@ -6,7 +6,7 @@ and this project adheres to Semantic Versioning.
 ## [3.2.0] 2026-12-22
 
 ### Added
- - generate:palette - added oklch support
+ - generate:palette - added oklch support and theme+utilities exports
 
 ## [3.1.3] 2026-08-xx
 
