@@ -24,7 +24,7 @@ trait GeneratePalette
 
 	private const GENERATE_PALETTE_COMMAND = "generate:palette";
 	private const GENERATE_PALETTE_DESCRIPTION =
-		"Generates sRGB/Display P3/Rec. 2020 tonal palettes using HCT Material You core palette based on an Hex source color.";
+		"Generates OkLch/sRGB/Display P3/Rec. 2020 tonal palettes using HCT Material You core palette based on an Hex source color.";
 
 	private static function getGeneratePaletteArguments(bool $help = false): array|int
 	{
