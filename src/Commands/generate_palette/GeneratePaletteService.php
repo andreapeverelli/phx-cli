@@ -83,7 +83,7 @@ final class GeneratePaletteService
 
     // THEME
 
-    $theme = "@theme {\n";
+/*    $theme = "@theme {\n";
 
     foreach($palette as $color => $tones) {
       if($color === "states") break;
@@ -97,7 +97,7 @@ final class GeneratePaletteService
 
  		static::deleteFile(file_name: $arguments["output-theme"]);
 		file_put_contents($arguments["output-theme"], $theme);
-
+*/
     // UTILITIES
 
     $utilities = "";

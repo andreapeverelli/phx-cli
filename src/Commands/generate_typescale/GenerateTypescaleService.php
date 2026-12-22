@@ -53,48 +53,56 @@ final class GenerateTypescaleService
         ), true);
     }
 
-    final public static function generateHeadingTypescale(string &$font_name, array &$font_metrics, string &$italic): array
+    final public static function generateHeadingTypescale(
+//      string &$font_name,
+      array &$font_metrics,
+//      string &$italic,
+    ): array
     {
         $roles = ["display", "headline", "title"];
         $sub_roles = ["large", "medium", "small"];
 
         $typescale = static::generateTypescales(
-            font_name: $font_name,
+//            font_name: $font_name,
             font_metrics: $font_metrics,
-            italic: $italic,
+//            italic: $italic,
             roles: $roles,
             sub_roles: $sub_roles,
         );
 
-        $typescale["main-font-name"] = $font_name;
-        $typescale["main-italic"] = $italic;
+//        $typescale["main-font-name"] = $font_name;
+//        $typescale["main-italic"] = $italic;
 
         return $typescale;
     }
 
-    final public static function generateSupportTypescale(string &$font_name, array &$font_metrics, string &$italic): array
+    final public static function generateSupportTypescale(
+//      string &$font_name,
+      array &$font_metrics,
+//      string &$italic,
+    ): array
     {
         $roles = ["body", "label"];
         $sub_roles = ["large", "medium", "small"];
 
         $typescale = static::generateTypescales(
-            font_name: $font_name,
+//            font_name: $font_name,
             font_metrics: $font_metrics,
-            italic: $italic,
+//            italic: $italic,
             roles: $roles,
             sub_roles: $sub_roles,
         );
 
-        $typescale["support-font-name"] = $font_name;
-        $typescale["support-italic"] = $italic;
+//        $typescale["support-font-name"] = $font_name;
+//        $typescale["support-italic"] = $italic;
 
         return $typescale;
     }
 
     private static function generateTypescales(
-        string &$font_name,
+//        string &$font_name,
         array &$font_metrics,
-        string &$italic,
+//        string &$italic,
         array &$roles,
         array &$sub_roles,
     ): array {
@@ -156,7 +164,7 @@ final class GenerateTypescaleService
         file_put_contents($output, json_encode($typescale, JSON_PRETTY_PRINT));
     }
 
-    final public static function copyFonts(array &$arguments): void
+/*    final public static function copyFonts(array &$arguments): void
     {
         echo self::BOLD . "Copying fonts assets: " . self::RESET;
 
@@ -231,5 +239,5 @@ final class GenerateTypescaleService
         }
 
         echo self::BOLD . self::GREEN . "SUCCESS\n\n" . self::RESET;
-    }
+    }*/
 }

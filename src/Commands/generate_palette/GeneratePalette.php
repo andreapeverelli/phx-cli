@@ -36,14 +36,14 @@ trait GeneratePalette
 				"help" => "HEX_SOURCE_COLOR",
 				"format" => "#hhhhhh",
 			],
-			"--output-theme" => [
-				"$project_root/theme.css",
+/*			"--output-theme" => [
+				"$project_root/palette-theme.css",
 				"help" => "OUTPUT_THEME_FILE",
 				"optional" => true,
 				"sanitizer" => "file-path",
-			],
+      ],*/
 			"--output-utilities" => [
-				"$project_root/utilities.css",
+				"$project_root/palette-utilities.css",
 				"help" => "OUTPUT_UTILITIES_FILE",
 				"optional" => true,
 				"sanitizer" => "file-path",
@@ -53,7 +53,7 @@ trait GeneratePalette
 	}
 
 	private const GENERATE_PALETTE_CLI_CONFIGS = [
-		["argument" => "output-theme", "config" => "theme-path"],
+//		["argument" => "output-theme", "config" => "theme-path"],
 		["argument" => "output-utilities", "config" => "utilities-path"],
 	];
 

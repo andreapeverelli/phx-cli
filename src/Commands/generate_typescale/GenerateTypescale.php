@@ -35,14 +35,14 @@ trait GenerateTypescale
         }
 
         return [
-            "--font-name" => ["help" => "FONT_NAME"],
+//            "--font-name" => ["help" => "FONT_NAME"],
             "--input" => ["help" => "FONT_FILE", "sanitizer" => "file-path"],
             "--weight-axis" => [
                 "wght",
                 "help" => "WEIGHT_AXIS",
                 "optional" => true,
             ],
-            "--italic" => [
+/*            "--italic" => [
                 "",
                 "help" => "ITALIC_FONT_FILE",
                 "optional" => true,
@@ -53,7 +53,7 @@ trait GenerateTypescale
                 "",
                 "help" => "SUPPORT_FONT_NAME",
                 "optional" => true,
-            ],
+            ],*/
             "--support-input" => [
                 "",
                 "help" => "SUPPORT_FONT_FILE",
@@ -68,7 +68,7 @@ trait GenerateTypescale
                 "optional" => true,
                 "depends" => "support-font-name",
             ],
-            "--support-italic" => [
+/*            "--support-italic" => [
                 "",
                 "help" => "ITALIC_SUPPORT_FONT_FILE",
                 "optional" => true,
@@ -82,9 +82,9 @@ trait GenerateTypescale
                 "sanitizer" => "file-path",
                 "depends" => "support-font-name",
                 "required-if" => "support-font-name",
-            ],
+            ],*/
             "--output" => [
-                "$project_root/typescale.json",
+                "$project_root/typescale-utilities.css",
                 "help" => "OUTPUT_FILE",
                 "optional" => true,
                 "sanitizer" => "file-path",
@@ -95,8 +95,8 @@ trait GenerateTypescale
 
     private const GENERATE_TYPESCALE_CLI_CONFIGS = [
         ["argument" => "output", "config" => "typescale-path"],
-        ["argument" => "font-name", "config" => "main-font-name"],
-        ["argument" => "support-font-name", "config" => "support-font-name"],
+//        ["argument" => "font-name", "config" => "main-font-name"],
+//        ["argument" => "support-font-name", "config" => "support-font-name"],
     ];
 
     private static function generateTypescale(array &$argv): int
@@ -126,24 +126,24 @@ trait GenerateTypescale
         echo self::BOLD . "Generating typescales:\n" . self::RESET;
 
         $typescale = GenerateTypescaleService::generateHeadingTypescale(
-            font_name: $arguments["font-name"],
+//            font_name: $arguments["font-name"],
             font_metrics: $font_metrics,
-            italic: $arguments["italic"],
+//            italic: $arguments["italic"],
         );
 
-        $font_name = $arguments["support-input"] !== "" ? $arguments["support-font-name"] : $arguments["font-name"];
+//        $font_name = $arguments["support-input"] !== "" ? $arguments["support-font-name"] : $arguments["font-name"];
         $font_metrics = $arguments["support-input"] !== "" ? $support_font_metrics : $font_metrics;
-        $italic = $arguments["support-input"] !== "" ? $arguments["support-italic"] : $arguments["italic"];
+//        $italic = $arguments["support-input"] !== "" ? $arguments["support-italic"] : $arguments["italic"];
 
         $typescale = array_merge($typescale, GenerateTypescaleService::generateSupportTypescale(
-            font_name: $font_name,
+//            font_name: $font_name,
             font_metrics: $font_metrics,
-            italic : $italic,
+//            italic : $italic,
         ));
         echo "\n";
 
         GenerateTypescaleService::writeTypescale(typescale: $typescale, output: $arguments["output"]);
-        GenerateTypescaleService::copyFonts(arguments: $arguments);
+//        GenerateTypescaleService::copyFonts(arguments: $arguments);
 
         static::writeCliConfigs(arguments: $arguments, configs: self::GENERATE_TYPESCALE_CLI_CONFIGS);
 
