@@ -49,7 +49,7 @@ trait TypescaleConstants
 			"large" => [
 				"font_size" => 57,
 				"line_height" => 64,
-				"letter_spacing" => 0,
+				"letter_spacing" => -0.25,
 				"font_weight" => [
 					"regular" => 400,
 					"emphasized" => 500,
@@ -116,7 +116,7 @@ trait TypescaleConstants
 			"medium" => [
 				"font_size" => 16,
 				"line_height" => 24,
-				"letter_spacing" => 0,
+				"letter_spacing" => 0.15,
 				"font_weight" => [
 					"regular" => 500,
 					"emphasized" => 700,
@@ -125,7 +125,7 @@ trait TypescaleConstants
 			"small" => [
 				"font_size" => 14,
 				"line_height" => 20,
-				"letter_spacing" => 0,
+				"letter_spacing" => 0.1,
 				"font_weight" => [
 					"regular" => 500,
 					"emphasized" => 700,
@@ -136,7 +136,7 @@ trait TypescaleConstants
 			"large" => [
 				"font_size" => 16,
 				"line_height" => 24,
-				"letter_spacing" => 0,
+				"letter_spacing" => 0.5,
 				"font_weight" => [
 					"regular" => 400,
 					"emphasized" => 500,
@@ -145,7 +145,7 @@ trait TypescaleConstants
 			"medium" => [
 				"font_size" => 14,
 				"line_height" => 20,
-				"letter_spacing" => 0,
+				"letter_spacing" => 0.25,
 				"font_weight" => [
 					"regular" => 400,
 					"emphasized" => 500,
@@ -154,7 +154,7 @@ trait TypescaleConstants
 			"small" => [
 				"font_size" => 12,
 				"line_height" => 16,
-				"letter_spacing" => 0.1,
+				"letter_spacing" => 0.4,
 				"font_weight" => [
 					"regular" => 400,
 					"emphasized" => 500,
@@ -165,7 +165,7 @@ trait TypescaleConstants
 			"large" => [
 				"font_size" => 14,
 				"line_height" => 20,
-				"letter_spacing" => 0,
+				"letter_spacing" => 0.1,
 				"font_weight" => [
 					"regular" => 500,
 					"emphasized" => 700,
@@ -174,7 +174,7 @@ trait TypescaleConstants
 			"medium" => [
 				"font_size" => 12,
 				"line_height" => 16,
-				"letter_spacing" => 0.1,
+				"letter_spacing" => 0.5,
 				"font_weight" => [
 					"regular" => 500,
 					"emphasized" => 700,
@@ -183,7 +183,7 @@ trait TypescaleConstants
 			"small" => [
 				"font_size" => 11,
 				"line_height" => 16,
-				"letter_spacing" => 0.1,
+				"letter_spacing" => 0.5,
 				"font_weight" => [
 					"regular" => 500,
 					"emphasized" => 700,
