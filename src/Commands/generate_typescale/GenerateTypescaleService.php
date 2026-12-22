@@ -160,8 +160,30 @@ final class GenerateTypescaleService
 
     final public static function writeTypescale(array &$typescale, string &$output): void
     {
+        $utilities = "";
+
+        foreach($typescale as $role => $sub_roles) {
+          foreach($sub_roles as $sub_role => $properties) {
+            $utilities .=
+              "@utility $role-$sub_role {\n" .
+              "  font-size: " . $properties["font-size"] . "px;\n" .
+              "  font-weight: " . $properties["font-weight"]["regular"] . ";\n" .
+              "  line-height: " . $properties["line-height"] . "px;\n" .
+              "  letter-spacing: " . $properties["letter-spacing"] . "px;\n" .
+              "}\n";
+
+            $utilities .=
+              "@utility $role-$sub_role-emphasized {\n" .
+              "  font-size: " . $properties["font-size"] . "px;\n" .
+              "  font-weight: " . $properties["font-weight"]["emphasized"] . ";\n" .
+              "  line-height: " . $properties["line-height"] . "px;\n" .
+              "  letter-spacing: " . $properties["letter-spacing"] . "px;\n" .
+              "}\n";
+          }
+        }
+
         static::deleteFile(file_name: $output);
-        file_put_contents($output, json_encode($typescale, JSON_PRETTY_PRINT));
+        file_put_contents($output, $utilities);
     }
 
 /*    final public static function copyFonts(array &$arguments): void

@@ -1,6 +1,6 @@
 pkgname=phx-cli
-pkgver=3.2.0
-pkgrel=4
+pkgver=3.3.0
+pkgrel=1
 pkgdesc="CLI companion for PHX framework."
 arch=("x86_64")
 url="https://github.com/andreapeverelli/phx-cli.git"

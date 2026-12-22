@@ -59,14 +59,15 @@ trait GenerateTypescale
                 "help" => "SUPPORT_FONT_FILE",
                 "optional" => true,
                 "sanitizer" => "file-path",
-                "depends" => "support-font-name",
-                "required-if" => "support-font-name",
+//                "depends" => "support-font-name",
+//                "required-if" => "support-font-name",
             ],
             "--support-weight-axis" => [
                 "wght",
                 "help" => "WEIGHT_AXIS",
                 "optional" => true,
-                "depends" => "support-font-name",
+                "depends" => "support-input",
+//                "depends" => "support-font-name",
             ],
 /*            "--support-italic" => [
                 "",
