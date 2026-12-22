@@ -129,13 +129,13 @@ final class GeneratePaletteService
             $utilities .=
               "@utility $mode_name-$role_name {\n  $mode_property: --value(inset 0 * 0 0 " .
               $palette[$color][$role["light"]["default-contrast"]]["oklch"] .
-              ";\n  @variant dark {\n    $mode_property: --value(inset 0 * 0 0 " .
+              ");\n  @variant dark {\n    $mode_property: --value(inset 0 * 0 0 " .
               $palette[$color][$role["dark"]["default-contrast"]]["oklch"] .
-              ";\n  }\n  @variant contrast-more {\n    $mode_property: --value(inset 0 * 0 0 " .
+              ");\n  }\n  @variant contrast-more {\n    $mode_property: --value(inset 0 * 0 0 " .
               $palette[$color][$role["light"]["high-contrast"]]["oklch"] .
-              ";\n  }\n  @variant dark:contrast-more {\n    $mode_property: --value(inset 0 * 0 0 " .
+              ");\n  }\n  @variant dark:contrast-more {\n    $mode_property: --value(inset 0 * 0 0 " .
               $palette[$color][$role["dark"]["high-contrast"]]["oklch"] .
-              ";\n  }\n}\n";
+              ");\n  }\n}\n";
           }
         }
       }
@@ -145,13 +145,13 @@ final class GeneratePaletteService
             $utilities .=
               "@utility $mode_name-$role_name {\n  $mode_property: " .
               $palette[$role["base-color"]][$role["palette"]["light"]["default-contrast"]]["oklch"] .
-              ");\n  @variant dark {\n    $mode_property: " .
+              ";\n  @variant dark {\n    $mode_property: " .
               $palette[$role["base-color"]][$role["palette"]["light"]["default-contrast"]]["oklch"] .
-              ");\n  }\n  @variant contrast-more {\n    $mode_property: " .
+              ";\n  }\n  @variant contrast-more {\n    $mode_property: " .
               $palette[$role["base-color"]][$role["palette"]["light"]["default-contrast"]]["oklch"] .
-              ");\n  }\n  @variant dark:contrast-more {\n    $mode_property: " .
+              ";\n  }\n  @variant dark:contrast-more {\n    $mode_property: " .
               $palette[$role["base-color"]][$role["palette"]["light"]["default-contrast"]]["oklch"] .
-              ");\n  }\n}\n";
+              ";\n  }\n}\n";
           } else {
             $utilities .=
               "@utility $mode_name-$role_name {\n  $mode_property: --value(inset 0 * 0 0 " .
@@ -173,7 +173,7 @@ final class GeneratePaletteService
           foreach($values["light"]["default"] as $index => $tone) {
             $tone_value = $tones[$index];
 
-            if($mode_name !== "box-shadow-*") {
+            if($mode_name === "box-shadow-*") {
               $utilities .=
                 "@utility $mode_name--$background--$foreground--$tone_value {\n  $mode_property: --value(inset 0 * 0 0 " .
                 $tone["oklch"] .
